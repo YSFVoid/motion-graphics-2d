@@ -6,7 +6,7 @@ An agent skill for code-driven 2D motion: logo reveals, character rigs, kinetic 
 
 ## Install
 
-Run this from your project (needs Node.js 22.20 or later):
+Run this from your project. It needs Node.js 22.20 or later and [Git](https://git-scm.com/downloads):
 
 ```sh
 npx skills add YSFVoid/motion-graphics-2d
@@ -17,6 +17,14 @@ npx skills add YSFVoid/motion-graphics-2d
 ```sh
 npx skills add YSFVoid/motion-graphics-2d -g -a claude-code
 ```
+
+No Git? This command installs the same files from the latest release zip:
+
+```sh
+npx skills add https://github.com/YSFVoid/motion-graphics-2d/releases/latest/download/motion-graphics-2d.zip
+```
+
+Without Git, the plain command fails with `SKILLS_GIT_CLONE_FAILED ... spawn git ENOENT`. On Windows, install Git with `winget install --id Git.Git -e`, open a new terminal, and run the plain command again.
 
 To install by hand, download `motion-graphics-2d-v<version>.zip` from [Releases](../../releases) and unzip it so that `SKILL.md` ends up at `~/.claude/skills/motion-graphics-2d/SKILL.md` (all projects) or `<project>/.claude/skills/motion-graphics-2d/SKILL.md` (one project). `agents/openai.yaml` holds the display name and default prompt for Codex.
 
@@ -60,6 +68,8 @@ node dev/test.mjs        # 9 release checks
 node dev/demo.mjs        # re-render references/orbit-demo.webp from the orbit.md examples
 python dev/package.py 1.1.0
 ```
+
+Attach the zip to each release twice: once under its versioned name and once as `motion-graphics-2d.zip`, the name the no-Git install URL points to.
 
 The checks cover frontmatter, links and unused files, stale numbers, helper behaviour, crop audits for the three Nexus paths, every JavaScript example in the docs, and encode and inspect round trips (MP4 with audio, WebM alpha, looping GIF), including the cases that should fail. `package.py` writes `dist/motion-graphics-2d-v<version>.zip` with fixed timestamps, refuses to overwrite, and verifies every file in the archive by SHA-256.
 
