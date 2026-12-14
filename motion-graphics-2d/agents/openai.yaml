@@ -1,0 +1,4 @@
+interface:
+  display_name: "2D Motion Graphics"
+  short_description: "تحريك الشعارات والشخصيات بمسارات مدارية وإضاءة متزامنة"
+  default_prompt: "استخدم $motion-graphics-2d لصناعة موشن جرافيك ثنائي الأبعاد يناسب هوية مشروعي واختبر الحركة والملفات النهائية."

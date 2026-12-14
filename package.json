@@ -1,0 +1,12 @@
+{
+  "name": "motion-graphics-2d-dev",
+  "private": true,
+  "description": "Release checks and demo render for the motion-graphics-2d skill",
+  "scripts": {
+    "test": "node dev/test.mjs",
+    "demo": "node dev/demo.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
