@@ -7,6 +7,8 @@
 - **orbit-demo.webp re-rendered** from the two orbit.md examples verbatim: 660×330, 150 frames, 6 s.
 - **New reference: style.md.** How to derive and present style directions, a refuse list for AI-default decoration, motion rules for a style, and four reviewed treatments (neon sign, blueprint, street, CRT phosphor) with their pitfalls. Includes `styles-board.webp`. SKILL.md links it and its description mentions style directions.
 - **Prose pass.** Removed vague headings, a misdescribed parameter and an imprecise size figure, and replaced two dead chat links in motion-study.md with plain text.
+- **MIT licence.** `LICENSE` at the repository root, `LICENSE.txt` inside the skill and a `license` field in the SKILL.md frontmatter.
+- **Install with `npx skills add YSFVoid/motion-graphics-2d`.** The skill now lives at `skills/motion-graphics-2d/`, where the skills CLI looks first.
 - **Release checks** in `dev/test.mjs`: frontmatter, links and orphan files, stale numbers, helper behaviour, Nexus crop audits, every documented JS example, and encode/inspect round trips for MP4 with audio, WebM alpha and looping GIF, including expected failures.
 
 ## 1.0.0

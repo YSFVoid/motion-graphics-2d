@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL, fileURLToPath } from 'node:url'
 
-export const skill = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../motion-graphics-2d')
+export const skill = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/motion-graphics-2d')
 
 export function blocks(file, lang = 'js') {
   const text = fs.readFileSync(path.join(skill, file), 'utf8').replace(/\r\n/g, '\n')

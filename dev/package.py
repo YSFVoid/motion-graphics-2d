@@ -3,7 +3,7 @@ import hashlib, sys, zipfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-skill = root / 'motion-graphics-2d'
+skill = root / 'skills' / 'motion-graphics-2d'
 version = sys.argv[1]
 out = root / 'dist' / f'{skill.name}-v{version}.zip'
 if out.exists():

@@ -1,6 +1,7 @@
 ---
 name: motion-graphics-2d
 description: "Design, animate, render and review code-driven 2D motion graphics, logo reveals, character rigs, kinetic typography, animated brand identities, visual style directions and Discord avatar, banner, emote or sticker loops. Use for موشن جرافيك ثنائي الأبعاد، تحريك شعار أو شخصية، انترو، باك ديسكورد، أفاتار وبانر متحرك, orbital logo animation, rocket flybys, light trails, دوران الصاروخ حول الشعار، الإضاءة المتحركة, or motion like Nexus Team, 777 Wildcat Red and Neon Wink. For standalone motion work, not routine app transitions, static logos or ordinary video cuts."
+license: MIT. Complete terms in LICENSE.txt
 ---
 
 # 2D Motion Graphics

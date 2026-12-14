@@ -2,18 +2,29 @@
 
 An agent skill for code-driven 2D motion: logo reveals, character rigs, kinetic type, orbiting objects with light trails, and Discord avatar, banner, emote and sticker loops. It covers direction, construction, rendering and checks on the encoded file. It works with Claude Code and other agents that read `SKILL.md`.
 
-![A rocket docking flight and a point light orbiting a flower, both drawn by the orbit.md examples](motion-graphics-2d/references/orbit-demo.webp)
+![A rocket docking flight and a point light orbiting a flower, both drawn by the orbit.md examples](skills/motion-graphics-2d/references/orbit-demo.webp)
 
 ## Install
 
-Download `motion-graphics-2d-v<version>.zip` from [Releases](../../releases) and unzip it into your skills folder, so that `SKILL.md` ends up at:
+Run this from your project (needs Node.js 22.20 or later):
 
-- Claude Code, all projects: `~/.claude/skills/motion-graphics-2d/SKILL.md`
-- Claude Code, one project: `<project>/.claude/skills/motion-graphics-2d/SKILL.md`
+```sh
+npx skills add YSFVoid/motion-graphics-2d
+```
 
-You can also copy the `motion-graphics-2d/` folder from this repository. `agents/openai.yaml` holds the display name and default prompt for Codex.
+[skills](https://github.com/vercel-labs/skills) asks which agents to install for: Claude Code, Codex, Cursor and others. Add `-g` to install for all your projects instead of the current one, or `-a claude-code` to skip the agent prompt:
+
+```sh
+npx skills add YSFVoid/motion-graphics-2d -g -a claude-code
+```
+
+To install by hand, download `motion-graphics-2d-v<version>.zip` from [Releases](../../releases) and unzip it so that `SKILL.md` ends up at `~/.claude/skills/motion-graphics-2d/SKILL.md` (all projects) or `<project>/.claude/skills/motion-graphics-2d/SKILL.md` (one project). `agents/openai.yaml` holds the display name and default prompt for Codex.
+
+To update later, run `npx skills update motion-graphics-2d`.
 
 ## What's inside
+
+Paths are relative to `skills/motion-graphics-2d/`.
 
 | Path | Contents |
 |---|---|
@@ -29,7 +40,7 @@ You can also copy the `motion-graphics-2d/` folder from this repository. `agents
 
 `motion-study.md` and most of `orbit.md` are written in Arabic. The rest is in English.
 
-![Four directions for one mark: Neon Drive, Blueprint, Street, Terminal](motion-graphics-2d/references/styles-board.webp)
+![Four directions for one mark: Neon Drive, Blueprint, Street, Terminal](skills/motion-graphics-2d/references/styles-board.webp)
 
 ## Requirements
 
@@ -53,3 +64,7 @@ python dev/package.py 1.1.0
 The checks cover frontmatter, links and unused files, stale numbers, helper behaviour, crop audits for the three Nexus paths, every JavaScript example in the docs, and encode and inspect round trips (MP4 with audio, WebM alpha, looping GIF), including the cases that should fail. `package.py` writes `dist/motion-graphics-2d-v<version>.zip` with fixed timestamps, refuses to overwrite, and verifies every file in the archive by SHA-256.
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+## License
+
+[MIT](LICENSE)

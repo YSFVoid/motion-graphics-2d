@@ -1,6 +1,7 @@
 {
   "name": "motion-graphics-2d-dev",
   "private": true,
+  "license": "MIT",
   "description": "Release checks and demo render for the motion-graphics-2d skill",
   "scripts": {
     "test": "node dev/test.mjs",

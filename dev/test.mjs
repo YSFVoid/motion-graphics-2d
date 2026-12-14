@@ -17,8 +17,9 @@ const read = f => fs.readFileSync(path.join(skill, f), 'utf8').replace(/\r\n/g, 
 const mods = f => import(pathToFileURL(path.join(skill, 'scripts', f)).href)
 
 await check('SKILL.md frontmatter', () => {
-  const m = read('SKILL.md').match(/^---\nname: (.+)\ndescription: "(.+)"\n---\n/)
-  assert.ok(m, 'frontmatter must be name + quoted description')
+  const m = read('SKILL.md').match(/^---\nname: (.+)\ndescription: "(.+)"\nlicense: (.+)\n---\n/)
+  assert.ok(m, 'frontmatter must be name, quoted description and license')
+  assert.match(m[3], /^MIT\b.*LICENSE\.txt$/)
   assert.equal(m[1], path.basename(skill))
   assert.match(m[1], /^[a-z0-9-]{1,64}$/)
   assert.ok(m[2].length <= 1024, `description is ${m[2].length} chars`)
@@ -27,7 +28,7 @@ await check('SKILL.md frontmatter', () => {
 
 await check('every local link and image resolves, every file is referenced', () => {
   const files = fs.readdirSync(skill, { recursive: true }).filter(f => fs.statSync(path.join(skill, f)).isFile()).map(f => f.replace(/\\/g, '/'))
-  const used = new Set(['SKILL.md', 'agents/openai.yaml'])
+  const used = new Set(['SKILL.md', 'agents/openai.yaml', 'LICENSE.txt'])
   for (const f of files.filter(f => f.endsWith('.md'))) {
     for (const [, target] of read(f).matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
       if (/^https?:/.test(target)) continue
