@@ -1,11 +1,15 @@
 {
   "name": "motion-graphics-2d-dev",
+  "version": "2.2.0",
   "private": true,
   "license": "MIT",
   "description": "Release checks and demo render for the motion-graphics-2d skill",
   "scripts": {
-    "test": "node dev/test.mjs",
-    "demo": "node dev/demo.mjs"
+    "test": "node dev/test.mjs && node skills/motion-graphics-2d/scripts/verify.mjs && node dev/integration.mjs",
+    "test:mcp": "node dev/mcp-test.mjs",
+    "demo": "node dev/demo.mjs",
+    "brand": "node dev/brand.mjs",
+    "showcase": "node dev/showcase.mjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "1.2.1"

@@ -1,4 +1,11 @@
 interface:
   display_name: "2D Motion Graphics"
-  short_description: "تحريك الشعارات والشخصيات بمسارات مدارية وإضاءة متزامنة"
+  short_description: "تحريك الشعارات والشخصيات ومقارنة أساليب الحركة والإيقاع"
   default_prompt: "استخدم $motion-graphics-2d لصناعة موشن جرافيك ثنائي الأبعاد يناسب هوية مشروعي واختبر الحركة والملفات النهائية."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "motion-graphics-2d"
+      description: "Local Motion Studio scene previews, editable projects, rendering and quality checks"
+      transport: "stdio"

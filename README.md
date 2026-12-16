@@ -1,80 +1,100 @@
-# motion-graphics-2d
+![Motion Graphics 2D. A folded paper bird flies over mountains at sunset.](assets/cover.webp)
 
-An agent skill for code-driven 2D motion: logo reveals, character rigs, kinetic type, orbiting objects with light trails, and Discord avatar, banner, emote and sticker loops. It covers direction, construction, rendering and checks on the encoded file. It works with Claude Code and other agents that read `SKILL.md`.
+# Motion Graphics 2D
 
-![A rocket docking flight and a point light orbiting a flower, both drawn by the orbit.md examples](skills/motion-graphics-2d/references/orbit-demo.webp)
+Give your agent a logo and ask it to animate the part people recognize. A rocket can trace the slash in a wordmark. A bird can carry a light across a character’s cloak. The [skill](skills/motion-graphics-2d/SKILL.md) shows the agent how to build the motion in code and check the exported loop.
 
-## Install
+**[Try Motion Studio](#try-motion-studio) · [Install the skill](#install-the-skill) · [Set up MCP](skills/motion-graphics-2d/references/mcp.md) · [Changelog](CHANGELOG.md)**
 
-Run this from your project. It needs Node.js 22.20 or later and [Git](https://git-scm.com/downloads):
+## Try Motion Studio
+
+Open [playground.html](skills/motion-graphics-2d/references/playground.html) from a local copy of this repository. The page runs offline. Choose **Open project**, load [night-watch.json](skills/motion-graphics-2d/references/night-watch.json) and press **Play**.
+
+![Night watch and five other animated scenes from the Nocturne collection](skills/motion-graphics-2d/references/nocturne.webp)
+
+Step through the raven’s flight with the arrow keys. Watch where the light falls as the bird crosses the eclipse. Switch to a square frame and turn on the circular preview to see how the silhouette holds up as an avatar.
+
+Studio has 52 scenes. To try your own mark, load a transparent PNG, choose **Performance** and compare two timings with **Compare in sync**. Studio exports scene A. Swap A and B to export the other take. Keep your original image next to the project JSON so you can load it again.
+
+The browser exports a PNG frame, animated WebP or silent WebM. For MP4 with sound, use the [local renderer](#render-an-mp4) or the [optional MCP server](skills/motion-graphics-2d/references/mcp.md).
+
+## Install the skill
+
+For this checkout, run the [skills CLI](https://github.com/vercel-labs/skills) from the repository root with Node.js 22.20 or later.
+
+```sh
+npx skills add .
+```
+
+To install the version on GitHub, run this from your project with [Git](https://git-scm.com/downloads) installed.
 
 ```sh
 npx skills add YSFVoid/motion-graphics-2d
 ```
 
-[skills](https://github.com/vercel-labs/skills) asks which agents to install for: Claude Code, Codex, Cursor and others. Add `-g` to install for all your projects instead of the current one, or `-a claude-code` to skip the agent prompt:
+Choose your agent when prompted. Add `-g` to install across projects, or `-a claude-code` to select Claude Code. To update, run `npx skills update motion-graphics-2d`.
 
-```sh
-npx skills add YSFVoid/motion-graphics-2d -g -a claude-code
-```
-
-No Git? This command installs the same files from the latest release zip:
+Without Git, you can install from the latest published ZIP.
 
 ```sh
 npx skills add https://github.com/YSFVoid/motion-graphics-2d/releases/latest/download/motion-graphics-2d.zip
 ```
 
-Without Git, the plain command fails with `SKILLS_GIT_CLONE_FAILED ... spawn git ENOENT`. On Windows, install Git with `winget install --id Git.Git -e`, open a new terminal, and run the plain command again.
+For a manual install, download a version from [Releases](https://github.com/YSFVoid/motion-graphics-2d/releases). Extract the `motion-graphics-2d` folder into your agent’s skills directory. For example, Codex should find `~/.codex/skills/motion-graphics-2d/SKILL.md`. For Claude Code, use `~/.claude/skills/motion-graphics-2d/SKILL.md`.
 
-To install by hand, download `motion-graphics-2d-v<version>.zip` from [Releases](../../releases) and unzip it so that `SKILL.md` ends up at `~/.claude/skills/motion-graphics-2d/SKILL.md` (all projects) or `<project>/.claude/skills/motion-graphics-2d/SKILL.md` (one project). `agents/openai.yaml` holds the display name and default prompt for Codex.
+### Give the agent a brief
 
-To update later, run `npx skills update motion-graphics-2d`.
+> Use motion-graphics-2d with my transparent logo. Make two four-second loops. In one, the rocket slips behind the letters. In the other, it draws the underline as it lands. Show both at 40 px and full size before exporting the banner.
 
-## What's inside
+![A rocket returns to a mark while a light circles a flower](skills/motion-graphics-2d/references/orbit-demo.webp)
 
-Paths are relative to `skills/motion-graphics-2d/`.
+The [orbit example](skills/motion-graphics-2d/references/orbit.md) shows how to split the trail in front of and behind the artwork. For other ideas, [compare ten timing curves](skills/motion-graphics-2d/references/motion-styles.webp) or [animate a bird and scarf](skills/motion-graphics-2d/references/wanderer.md).
 
-| Path | Contents |
-|---|---|
-| `SKILL.md` | When the skill applies, how to choose the work and the order of steps |
-| `references/production.md` | Drawing, pivots, Arabic type, timing by intent, effect recipes, audio sync |
-| `references/delivery.md` | Output profiles per use, loop assembly, encoder and inspector commands |
-| `references/orbit.md` | Orbit planning, crop audits per layout, depth-split light trails, a runnable example |
-| `references/style.md` | Picking a visual world, a refuse list, motion rules and four reviewed treatments |
-| `references/motion-study.md` | Case study of two shipped packs with measured timing and a fitted blink |
-| `scripts/motion.mjs`, `blink.mjs` | Easing, settle, phase, glitch bands, ribbon and blink functions |
-| `scripts/orbit.mjs`, `orbit-light.mjs`, `nexus-paths.mjs` | Orbit tracks, crop audits, Canvas 2D lighting and three reference flight paths |
-| `scripts/encode.py`, `inspect_motion.py` | PNG sequence to MP4, VP9 alpha WebM or GIF, and checks on the decoded result |
+### Connect an agent to Studio
 
-`motion-study.md` and most of `orbit.md` are written in Arabic. The rest is in English.
+The [MCP setup guide](skills/motion-graphics-2d/references/mcp.md) covers the separate runtime and workspace settings. Start with `motion_catalog` to see which scenes accept your logo. Ask for four frames with `motion_preview` before committing to a render. The guide lists all eight tools and includes a sample request.
 
-![Four directions for one mark: Neon Drive, Blueprint, Street, Terminal](skills/motion-graphics-2d/references/styles-board.webp)
+## Render an MP4
 
-## Requirements
+From the repository root, install the Canvas dependency and render the six-second sample. Use a new output filename each time. The renderer needs Node.js and FFmpeg with H.264 and AAC. The review command also needs FFprobe, Python 3.10+, Pillow and NumPy.
 
-The skill only needs these when the agent renders:
+```sh
+npm ci
+python -m pip install Pillow numpy
+node skills/motion-graphics-2d/scripts/render.mjs skills/motion-graphics-2d/references/night-watch.json watch.mp4
+python skills/motion-graphics-2d/scripts/study.py watch.mp4 --frames 180 --seconds 6 --audio --moving --json review.json
+```
 
-- An ES module runtime for the `.mjs` helpers (tested on Node 26). They import nothing outside the folder.
-- Python 3.10+ with Pillow for `encode.py` and `inspect_motion.py`.
-- FFmpeg and FFprobe with libx264, libvpx-vp9 and the palette filters (tested on FFmpeg 9).
+Open `review.json` in **Review → Open analysis**. Check the busiest frame and the join between the last and first frames. For a project that uses your image in scene A, append the image path after `watch.mp4`. If only B uses the image, leave it out.
+
+See the [Studio guide](skills/motion-graphics-2d/references/studio.md) for camera controls, sound and the face mask check. The [delivery guide](skills/motion-graphics-2d/references/delivery.md) covers transparent WebM and GIF exports.
+
+## Study the motion
+
+The [Arabic case study](skills/motion-graphics-2d/references/motion-study.md) measures a staggered blink at 25 fps. Its diagrams separate the observed cues from the estimated timing between frames. For a new design, start with the [four visual treatments](skills/motion-graphics-2d/references/styles-board.webp) and the [production notes](skills/motion-graphics-2d/references/production.md).
 
 ## Development
 
-`dev/` is not part of the release package.
+Run these checks from the repository root after installing the rendering dependencies above. The video tests also use VP9 and GIF palette filters. The browser check defaults to Edge on Windows. Set `CHROME` to a Chromium executable on other systems.
 
 ```sh
-npm install              # @napi-rs/canvas, used by the checks and the demo render
-node dev/test.mjs        # 9 release checks
-node dev/demo.mjs        # re-render references/orbit-demo.webp from the orbit.md examples
-python dev/package.py 1.1.0
+node -e "require('node:fs').mkdirSync('dist',{recursive:true})"
+npm test
+node dev/browser.mjs skills/motion-graphics-2d/references/playground.html
 ```
 
-Attach the zip to each release twice: once under its versioned name and once as `motion-graphics-2d.zip`, the name the no-Git install URL points to.
+For `npm run test:mcp`, install the [MCP runtime](skills/motion-graphics-2d/references/mcp.md) first. The tests launch their own server. Set `MOTION_RUNTIME` if you use a custom runtime directory.
 
-The checks cover frontmatter, links and unused files, stale numbers, helper behaviour, crop audits for the three Nexus paths, every JavaScript example in the docs, and encode and inspect round trips (MP4 with audio, WebM alpha, looping GIF), including the cases that should fail. `package.py` writes `dist/motion-graphics-2d-v<version>.zip` with fixed timestamps, refuses to overwrite, and verifies every file in the archive by SHA-256.
+| Task | Command |
+| --- | --- |
+| Rebuild Studio after editing browser modules | `node skills/motion-graphics-2d/scripts/playground.mjs dist/studio.html` |
+| Rebuild the orbit, bird and timing examples | `npm run demo`, `node dev/wanderer.mjs`, `node dev/styles.mjs` |
+| Render the gallery and sample project | `node dev/showcase.mjs --grid`, `node dev/nocturne.mjs` |
+| Render the cover and mark | `npm run brand` |
+| Draw the timing diagrams | `node dev/diagrams.mjs` |
+| Render the 36-second demo | `npm run showcase` |
+| Build and verify the skill ZIP | `python dev/package.py 2.2.0` |
 
-See [CHANGELOG.md](CHANGELOG.md) for release notes.
+Copy the rebuilt Studio file to `skills/motion-graphics-2d/references/playground.html` before running the integration tests. Package from a clean checkout. The packager includes every file in the skill directory, checks each file by SHA-256 and refuses to overwrite an existing archive. Release assets use the versioned filename and a second copy named `motion-graphics-2d.zip`.
 
-## License
-
-[MIT](LICENSE)
+[MIT license](LICENSE)

@@ -1,0 +1,32 @@
+{
+  "version": "2.1.0",
+  "group": "Nocturne",
+  "id": "night-watch",
+  "other": "red-migration",
+  "compare": false,
+  "circle": false,
+  "size": "960x540",
+  "ease": "smooth",
+  "amount": 1,
+  "fx": null,
+  "opacity": 1,
+  "seed": 31,
+  "wind": 0.86,
+  "cut": "ink",
+  "caption": "على جناح الريح",
+  "rtl": true,
+  "accent": "#f4572b",
+  "camera": "slide",
+  "zoom": 1,
+  "pan": 0,
+  "duration": 6,
+  "fps": 30,
+  "cues": [
+    0.22,
+    0.52,
+    0.81
+  ],
+  "artwork": "",
+  "track": "",
+  "samples": null
+}

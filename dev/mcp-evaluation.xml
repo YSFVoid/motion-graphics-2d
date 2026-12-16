@@ -1,0 +1,42 @@
+<evaluation>
+  <qa_pair>
+    <question>How many image-compatible scenes are available across Nocturne and Studies combined?</question>
+    <answer>3</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which image-compatible scene has liquid in its name and resolves to the Transition group when planned?</question>
+    <answer>transition-liquid</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which ink scene accepts artwork and resolves to Performance when planned?</question>
+    <answer>ink</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which Nocturne scene supplies a face track at the avatar size?</question>
+    <answer>night-watch</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many frames are needed for the Arabic Studies scene in portrait at the highest available fps for 9 seconds?</question>
+    <answer>540</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many frames does the Nocturne silk scene need at the lowest offered frame rate for a 7-second wide banner?</question>
+    <answer>168</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>At how many seconds is the second default marker in the sound study when the clip is 8 seconds?</question>
+    <answer>3.6</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many additional frames does a 6-second wind tunnel study require at 50 fps compared with 24 fps?</question>
+    <answer>156</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>For 5-second plans with markers 0.16, 0.48, 0.84, when does the last marker occur in both the ink performance and the ink transition, in seconds?</question>
+    <answer>4.2</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many image-compatible scenes are in Performance and Effects together?</question>
+    <answer>26</answer>
+  </qa_pair>
+</evaluation>

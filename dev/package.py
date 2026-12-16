@@ -12,7 +12,7 @@ out.parent.mkdir(exist_ok=True)
 files = sorted(p for p in skill.rglob('*') if p.is_file())
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for p in files:
-        info = zipfile.ZipInfo(f'{skill.name}/{p.relative_to(skill).as_posix()}', date_time=(2026, 12, 14, 0, 0, 0))
+        info = zipfile.ZipInfo(f'{skill.name}/{p.relative_to(skill).as_posix()}', date_time=(2026, 12, 15, 0, 0, 0))
         info.compress_type, info.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
         z.writestr(info, p.read_bytes())
 with zipfile.ZipFile(out) as z:

@@ -31,12 +31,13 @@ def read_pngs(pipe):
 
 
 def decode(a, info):
-    if a.file.suffix.lower() == ".gif":
+    if a.file.suffix.lower() in (".gif", ".webp"):
         with Image.open(a.file) as gif:
-            info.update(size=list(gif.size), codec="gif", audio=False, repeat=gif.info.get("loop"))
+            info.update(size=list(gif.size), codec=gif.format.lower(), audio=False, repeat=gif.info.get("loop"))
             ms = []
             for index in range(gif.n_frames):
                 gif.seek(index)
+                gif.load()
                 ms.append(gif.info.get("duration", 0))
                 yield gif.convert("RGBA")
             info.update(seconds=sum(ms)/1000, delays_ms=sorted(set(ms)))
@@ -116,8 +117,8 @@ def main():
     if a.loop:
         if n < 2 or not any(diffs):
             errors.append("No visible motion at inspection scale")
-        if info["codec"] == "gif" and info["repeat"] != 0:
-            errors.append("GIF is not set to repeat indefinitely")
+        if info["codec"] in ("gif","webp") and info["repeat"] != 0:
+            errors.append("Animation is not set to repeat indefinitely")
         seam = distance(last, first)
         info["seam_delta"] = round(seam, 4)
         if diffs:

@@ -1,5 +1,40 @@
 # motion-graphics-2d changelog
 
+## 2.2.0 (16 Dec 2026)
+
+- Added an optional local MCP server with eight tools. The SDK tests cover previews, saved projects, rendering and review.
+- Fixed MP4 and MCP exports when only scene B uses an imported image. Scene A now renders without the file and the project keeps its name for B.
+- Replaced two reference frame sheets with original diagrams of cue timing and blink curves.
+- Fixed ambiguous liquid and ink selections across the offline studio, comparison view and MP4 renderer.
+- Kept project imports compatible with 2.0.0 and 2.1.0.
+
+## 2.1.0 (15 Dec 2026)
+
+- Added six Nocturne animations, an editable Night watch example and an animated gallery.
+- Added scene search, linked A/B playback, timeline markers, audio import, camera controls and circular preview.
+- Added project restore, 2.0.0 recipe migration and shared browser and MP4 timing.
+- Added animated WebP export and decoding, review graphs and a moving polygon check for protected regions.
+
+## 2.0.0 (15 Dec 2026)
+
+- Added 16 motion performances, 14 transitions and 10 seeded effect families.
+- Added parented rigs, inverse kinematics, weighted meshes, cloth constraints, flocking and a depth camera.
+- Added shaped word reveals, sound synthesis, an energy follower and a shared shot timeline.
+- Added decoded colour tracking, an animated diagnostics overlay and configurable delivery checks.
+- Added an offline comparison studio, a 46-scene collection, settings export and an MP4 renderer. Existing 1.x helpers remain available.
+
+## 1.3.0 (14 Dec 2026)
+
+- Separated motion studies on approved artwork from visual restyles.
+- Added ten authored timing presets, a loop clock, fixed-duration staggers, detents, path tracing and arrival versus settling measurements.
+- Added a synchronized timing study and executable examples for timing and choreography.
+
+## 1.2.0 (14 Dec 2026)
+
+- Added the VØX Wanderer study, a runnable Canvas scene and an animated preview.
+- Separated wing timing, perspective and occlusion for avatar, profile and server layouts. Added anchored cloth, orbiting lights, glints and looping embers.
+- Added tests for retiming, depth order, protected regions, cloth anchors and loop continuity.
+
 ## 1.1.0 (14 Dec 2026)
 
 - **Nexus reference paths updated to the shipped Eclipse flights.** `nexus-paths.mjs` now holds the 6 s avatar, banner and wide routes, matching the shipped Eclipse routes pose for pose, and exports `period` and `nexusLayout`.
