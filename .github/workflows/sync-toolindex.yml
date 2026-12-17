@@ -1,0 +1,63 @@
+name: Sync ToolIndex
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Open the ToolIndex PR for the latest stable release if needed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolindex-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: >-
+      github.repository == 'YSFVoid/motion-graphics-2d' &&
+      ((github.event_name == 'release' && !github.event.release.prerelease) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      plan: ${{ steps.prepare.outputs.plan }}
+      revision: ${{ steps.source.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: source
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s dev -p test_toolindex.py
+      - name: Prepare the latest stable listing
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 dev/toolindex.py check
+      - name: Validate the listing with ToolIndex
+        working-directory: catalog
+        run: python3 scripts/catalog.py validate
+
+  publish:
+    needs: check
+    if: >-
+      needs.check.outputs.plan != '' &&
+      (github.event_name == 'release' || inputs.publish)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.check.outputs.revision }}
+          persist-credentials: false
+      - name: Push one listing to the fork and open the upstream PR
+        env:
+          GH_TOKEN: ${{ secrets.TOOLINDEX_TOKEN }}
+          PLAN: ${{ needs.check.outputs.plan }}
+        run: python3 dev/toolindex.py publish

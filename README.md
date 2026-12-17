@@ -97,4 +97,12 @@ For `npm run test:mcp`, install the [MCP runtime](skills/motion-graphics-2d/refe
 
 Copy the rebuilt Studio file to `skills/motion-graphics-2d/references/playground.html` before running the integration tests. Package from a clean checkout. The packager includes every file in the skill directory, checks each file by SHA-256 and refuses to overwrite an existing archive. Release assets use the versioned filename and a second copy named `motion-graphics-2d.zip`.
 
+### Update the ToolIndex listing
+
+[Sync ToolIndex](https://github.com/YSFVoid/motion-graphics-2d/actions/workflows/sync-toolindex.yml) runs when you publish a stable GitHub release. Attach the versioned ZIP before publishing and mark the release as latest. The workflow checks the ZIP digest, counts the packaged files, Studio scenes and MCP tools, verifies the links and runs ToolIndex’s validator. It proposes the change through `YSFVoid/toolindex`. ToolIndex maintainers review and merge it.
+
+For the first update, save a [classic access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) from YSFVoid with only the `public_repo` scope as the [Actions secret](https://github.com/YSFVoid/motion-graphics-2d/settings/secrets/actions) `TOOLINDEX_TOKEN`. This scope allows writes across accessible public repositories. Set an expiration and rotate it before it expires. Only the publish job uses it.
+
+To check the latest release without writing, run the workflow on `main` with **publish** unchecked. Check **publish** to retry after adding the secret or if another workflow published the release using `GITHUB_TOKEN`. A matching listing or a previously submitted PR for the same release skips creation.
+
 [MIT license](LICENSE)
